@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+# gen-lab
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+以 React、TypeScript、Vite 與 Tailwind CSS 建置的小型工具站，提供密碼與台灣身分證字號產生介面（純前端、無後端）。
 
-Currently, two official plugins are available:
+## 功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **密碼產生器**（`/`）：可調整長度、是否含大寫、數字與自訂特殊符號集，一鍵產生並複製到剪貼簿。
+- **身分證字號產生器**（`/national-id`）：依內政部公開之地區碼與檢核規則產生符合格式的號碼；可選地區、性別或隨機。
 
-## React Compiler
+## 技術棧
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React](https://react.dev/) 19、[TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) 8、[Tailwind CSS](https://tailwindcss.com/) 4（`@tailwindcss/vite`）
+- [React Router](https://reactrouter.com/) 7、[TanStack Query](https://tanstack.com/query) 5
 
-## Expanding the ESLint configuration
+## 需求
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- [Node.js](https://nodejs.org/)（建議與開發時相同的 LTS 版本）
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 本機開發
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+預設開發伺服器由 Vite 啟動，終端機會顯示本機網址（通常為 `http://localhost:5173`）。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 建置與預覽
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run preview
 ```
+
+## 程式碼檢查
+
+```bash
+npm run lint
+```
+
+## 專案結構（精簡）
+
+- `src/App.tsx` — 路由與頂部導覽
+- `src/pages/PasswordGeneratorPage.tsx` — 密碼產生
+- `src/pages/NationalIdGeneratorPage.tsx` — 身分證字號產生與檢核邏輯
+
+## 免責說明
+
+身分證字號產生器僅依演算法產生**格式上**通過檢核的號碼，供介面測試、教學或開發用途。**不得**用於偽造身分、詐欺或其他違法行為；產生之號碼與真實個資無關，使用者需自行遵守法規與服務條款。
